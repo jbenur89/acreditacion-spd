@@ -7,7 +7,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
       --navy: #0D2B4E;
       --blue: #0085CA;
@@ -16,373 +15,99 @@
       --text: #0D2B4E;
       --muted: #5A7A96;
       --border: #C2DFF0;
-      --check: #0085CA;
       --warn-bg: #FFF3CD;
       --warn: #856404;
       --warn-border: #FFD96A;
-      --white: #ffffff;
+      --success-bg: #E8F5E9;
+      --success: #2E7D32;
+      --success-border: #A5D6A7;
     }
-
     html { scroll-behavior: smooth; }
+    body { background: #fff; color: var(--text); font-family: "Inter", sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh; }
 
-    body {
-      background: #ffffff;
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    /* ── HEADER ── */
-    header {
-      background: #ffffff;
-      border-bottom: 3px solid var(--blue);
-      padding: 2rem 1.5rem 1.5rem;
-      text-align: center;
-    }
-    .logo-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 1.25rem;
-    }
-    .logo-wrap img {
-      height: 180px;
-      width: auto;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--blue);
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.85rem;
-      border-radius: 3px;
-      margin-bottom: 0.65rem;
-    }
-    header h1 {
-      font-size: clamp(1.3rem, 4vw, 1.9rem);
-      font-weight: 900;
-      line-height: 1.2;
-      color: var(--navy);
-    }
+    /* HEADER */
+    header { background: #fff; border-bottom: 3px solid var(--blue); padding: 2rem 1.5rem 1.5rem; text-align: center; }
+    .logo-wrap { display: flex; justify-content: center; margin-bottom: 1.25rem; }
+    .logo-wrap img { height: 180px; width: auto; }
+    .badge { display: inline-block; background: var(--blue); color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.85rem; border-radius: 3px; margin-bottom: 0.65rem; }
+    header h1 { font-size: clamp(1.3rem, 4vw, 1.9rem); font-weight: 900; line-height: 1.2; color: var(--navy); }
     header h1 span { color: var(--blue); }
-    header p {
-      margin-top: 0.45rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    header p { margin-top: 0.45rem; color: var(--muted); font-size: 0.9rem; }
 
-    /* ── MAIN ── */
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-    }
+    /* MAIN */
+    main { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 
-    /* ── SECTION TITLES ── */
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 2px solid var(--blue-mid);
-    }
-    .section-label .num {
-      background: var(--blue);
-      color: #fff;
-      font-weight: 900;
-      font-size: 0.8rem;
-      width: 1.9rem;
-      height: 1.9rem;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .section-label h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    /* SECTION LABEL */
+    .section-label { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--blue-mid); }
+    .section-label .num { background: var(--blue); color: #fff; font-weight: 900; font-size: 0.8rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .section-label h2 { font-size: 1.05rem; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.05em; }
 
-    /* ── VIDEO ── */
+    /* VIDEO */
     .video-section { margin-bottom: 2.5rem; }
-    .video-wrapper {
-      background: var(--blue-light);
-      border: 2px dashed var(--blue-mid);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .video-frame {
-      display: none;
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-    }
-    .video-frame iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: none;
-    }
-    .video-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-    }
-    .play-icon {
-      width: 60px; height: 60px;
-      background: var(--blue);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .play-icon svg { fill: #fff; margin-left: 4px; }
-    .video-placeholder strong { color: var(--navy); font-size: 1rem; display: block; }
+    .video-wrapper { border-radius: 10px; overflow: hidden; position: relative; padding-bottom: 56.25%; height: 0; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
 
-    /* ── INTRO NOTE ── */
-    .intro-note {
-      background: var(--blue-light);
-      border-left: 4px solid var(--blue);
-      border-radius: 0 8px 8px 0;
-      padding: 0.85rem 1.1rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
+    /* PLATFORM BOX */
+    .platform-section { margin-bottom: 2.5rem; }
+    .platform-box { background: var(--blue-light); border: 2px solid var(--blue-mid); border-radius: 10px; padding: 1.25rem 1.35rem; }
+    .platform-box p { font-size: 0.9rem; color: var(--text); margin-bottom: 0.5rem; }
+    .platform-box p:last-child { margin-bottom: 0; }
+    .platform-box strong { color: var(--navy); }
+    .clave-box { background: var(--warn-bg); border: 2px solid var(--warn-border); border-radius: 8px; padding: 0.85rem 1rem; margin-top: 0.85rem; font-size: 0.88rem; color: var(--warn); display: flex; gap: 0.5rem; align-items: flex-start; }
+    .link-btn { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.75rem; background: var(--blue); color: #fff; font-weight: 700; font-size: 0.82rem; text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; transition: background 0.15s; }
+    .link-btn:hover { background: #006FAA; }
+
+    /* INTRO NOTE */
+    .intro-note { background: var(--blue-light); border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; padding: 0.85rem 1.1rem; font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; }
     .intro-note strong { color: var(--navy); }
 
-    /* ── CHECKLIST ── */
+    /* CHECKLIST */
     .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
-
-    .item {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
+    .item { background: #fff; border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
     .item:hover { box-shadow: 0 2px 8px rgba(0,133,202,0.1); }
     .item.done { border-color: var(--blue); background: var(--blue-light); }
-
-    .item-header {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      padding: 0.9rem 1.1rem;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .checkbox {
-      width: 22px; height: 22px;
-      border: 2px solid var(--blue-mid);
-      border-radius: 5px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s, border-color 0.15s;
-      cursor: pointer;
-      background: #fff;
-    }
+    .item-header { display: flex; align-items: center; gap: 0.85rem; padding: 0.9rem 1.1rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .checkbox { width: 22px; height: 22px; border: 2px solid var(--blue-mid); border-radius: 5px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: background 0.15s, border-color 0.15s; cursor: pointer; background: #fff; }
     .checkbox svg { display: none; }
     .item.done .checkbox { background: var(--blue); border-color: var(--blue); }
     .item.done .checkbox svg { display: block; }
     .item.done .item-title { color: var(--muted); text-decoration: line-through; }
-
-    .item-title {
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--navy);
-      flex: 1;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.1rem 0.4rem;
-      border-radius: 3px;
-      margin-left: 0.4rem;
-      vertical-align: middle;
-    }
+    .item-title { font-weight: 600; font-size: 0.92rem; color: var(--navy); flex: 1; }
+    .tag { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.1rem 0.4rem; border-radius: 3px; margin-left: 0.4rem; vertical-align: middle; }
     .tag-optional { background: #e9f0f7; color: var(--muted); }
-    .tag-warning  { background: #FFF3CD; color: var(--warn); }
-
-    .expand-btn {
-      background: none;
-      border: none;
-      color: var(--blue);
-      cursor: pointer;
-      padding: 0;
-      flex-shrink: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .item-body {
-      display: none;
-      padding: 0 1.1rem 1rem 1.1rem;
-      border-top: 1.5px solid var(--border);
-    }
+    .tag-warning { background: #FFF3CD; color: var(--warn); }
+    .expand-btn { background: none; border: none; color: var(--blue); cursor: pointer; padding: 0; flex-shrink: 0; font-size: 1.05rem; font-weight: 700; }
+    .item-body { display: none; padding: 0 1.1rem 1rem 1.1rem; border-top: 1.5px solid var(--border); }
     .item-body.open { display: block; }
-
-    /* Tipografía dentro del body */
     .item-body p { font-size: 0.875rem; color: var(--text); margin-bottom: 0.4rem; }
-    .item-body .muted { color: var(--muted); }
+    .item-body strong { color: var(--navy); }
 
-    .step-block {
-      margin-top: 0.85rem;
-    }
-    .step-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--blue);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin-bottom: 0.3rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .step-title .circle {
-      width: 1.35rem; height: 1.35rem;
-      background: var(--blue);
-      color: #fff;
-      border-radius: 50%;
-      font-size: 0.7rem;
-      font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .step-body {
-      font-size: 0.875rem;
-      color: var(--text);
-      padding-left: 1.75rem;
-      margin-bottom: 0.15rem;
-    }
+    /* STEP BLOCKS */
+    .step-block { margin-top: 0.85rem; }
+    .step-title { font-size: 0.82rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem; }
+    .step-title .circle { width: 1.35rem; height: 1.35rem; background: var(--blue); color: #fff; border-radius: 50%; font-size: 0.7rem; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-body { font-size: 0.875rem; color: var(--text); padding-left: 1.75rem; margin-bottom: 0.15rem; }
 
-    .iloveimg-steps {
-      background: var(--blue-light);
-      border: 1.5px solid var(--blue-mid);
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      margin-top: 0.5rem;
-      padding-left: 1.75rem;
-    }
-    .iloveimg-steps li {
-      font-size: 0.875rem;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-      list-style: none;
-      display: flex;
-      gap: 0.5rem;
-      align-items: baseline;
-    }
-    .iloveimg-steps li .n {
-      color: var(--blue);
-      font-weight: 700;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-    }
-    .iloveimg-steps li strong { color: var(--navy); }
-    .iloveimg-steps li .pill {
-      display: inline-block;
-      background: var(--blue);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.05rem 0.45rem;
-      border-radius: 4px;
-    }
-    .iloveimg-steps li .pill-warn {
-      display: inline-block;
-      background: var(--warn-bg);
-      color: var(--warn);
-      border: 1px solid var(--warn-border);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.05rem 0.45rem;
-      border-radius: 4px;
-    }
+    /* ILOVEIMG STEPS */
+    .step-list-box { background: var(--blue-light); border: 1.5px solid var(--blue-mid); border-radius: 8px; padding: 0.75rem 1rem; margin-top: 0.5rem; padding-left: 1.75rem; }
+    .step-list-box li { font-size: 0.875rem; color: var(--text); margin-bottom: 0.4rem; list-style: none; display: flex; gap: 0.5rem; align-items: baseline; }
+    .step-list-box li .n { color: var(--blue); font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+    .step-list-box li strong { color: var(--navy); }
+    .pill { display: inline-block; background: var(--blue); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: 4px; }
+    .pill-warn { display: inline-block; background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); font-size: 0.72rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: 4px; }
 
-    .alert-box {
-      background: #FFF3CD;
-      border: 1.5px solid var(--warn-border);
-      border-radius: 7px;
-      padding: 0.6rem 0.85rem;
-      font-size: 0.84rem;
-      color: var(--warn);
-      margin-top: 0.6rem;
-      display: flex;
-      gap: 0.45rem;
-      align-items: flex-start;
-    }
+    /* ALERT BOXES */
+    .alert-box { border-radius: 7px; padding: 0.65rem 0.9rem; font-size: 0.84rem; margin-top: 0.6rem; display: flex; gap: 0.5rem; align-items: flex-start; }
+    .alert-warn { background: var(--warn-bg); border: 1.5px solid var(--warn-border); color: var(--warn); }
+    .alert-success { background: var(--success-bg); border: 1.5px solid var(--success-border); color: var(--success); }
+    .alert-info { background: var(--blue-light); border: 1.5px solid var(--blue-mid); color: var(--navy); }
 
-    .link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-top: 0.6rem;
-      background: var(--blue);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.8rem;
-      text-decoration: none;
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
-      transition: background 0.15s;
-    }
-    .link-btn:hover { background: #006FAA; }
-    .link-btn.secondary {
-      background: #fff;
-      color: var(--blue);
-      border: 1.5px solid var(--blue);
-    }
-    .link-btn.secondary:hover { background: var(--blue-light); }
+    /* DIM PILL */
+    .dim-pill { display: inline-block; background: var(--blue); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 20px; margin-top: 0.4rem; }
+    .ok-note { margin-top: 0.75rem; font-size: 0.82rem; color: var(--blue); font-weight: 600; }
 
-    .dim-pill {
-      display: inline-block;
-      background: var(--blue);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.15rem 0.6rem;
-      border-radius: 20px;
-      margin-top: 0.4rem;
-    }
-
-    .ok-note {
-      margin-top: 0.75rem;
-      font-size: 0.82rem;
-      color: var(--blue);
-      font-weight: 600;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center;
-      padding: 1.5rem 1rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      border-top: 2px solid var(--border);
-      margin-top: 1rem;
-    }
-
+    /* FOOTER */
+    footer { text-align: center; padding: 1.5rem 1rem; font-size: 0.78rem; color: var(--muted); border-top: 2px solid var(--border); margin-top: 1rem; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
@@ -399,68 +124,71 @@
 
 <main>
 
-  <!-- ── SECCIÓN 1: VIDEO ── -->
+  <!-- SECCIÓN 1: VIDEO -->
   <section class="video-section">
     <div class="section-label">
       <div class="num">1</div>
       <h2>Video explicativo del proceso</h2>
     </div>
     <div class="video-wrapper">
-      <!-- Instrucción: cuando tengas la URL de YouTube, reemplaza VIDEO_ID_AQUI
-           por los 11 caracteres del ID (tras ?v=), cambia display:none → display:block
-           en .video-frame y oculta .video-placeholder -->
-      <div class="video-frame" id="videoFrame">
-        <iframe src="https://www.youtube.com/embed/VIDEO_ID_AQUI"
-          title="Proceso de acreditación SPD"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
-      </div>
-      <div class="video-placeholder" id="videoPlaceholder">
-        <div class="play-icon"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        <strong>Video próximamente disponible</strong>
-        <p>Aquí aparecerá la cápsula explicativa del proceso de acreditación</p>
-      </div>
+      <iframe src="https://www.youtube.com/embed/1OCaUpRog08"
+        title="Proceso de acreditación SPD"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
     </div>
   </section>
 
-  <!-- ── SECCIÓN 2: CHECKLIST ── -->
-  <section class="checklist-section">
+  <!-- SECCIÓN 2: PLATAFORMA SPD -->
+  <section class="platform-section">
     <div class="section-label">
       <div class="num">2</div>
+      <h2>Acceso a la plataforma SPD</h2>
+    </div>
+    <div class="platform-box">
+      <p>Toda la documentación se sube en el portal oficial de Seguridad Privada de la Subsecretaría de Prevención del Delito. Debes ingresar con tu <strong>Clave Única</strong>.</p>
+      <p>Antes de comenzar, asegúrate de tener tu Clave Única activa y disponible. Sin ella <strong>no es posible ingresar al sistema</strong> ni completar el proceso de acreditación.</p>
+      <div class="clave-box">
+        🔑 <span><strong>Clave Única — importante:</strong> Es el mismo acceso que usas para trámites del Estado (SII, ChileAtiende, etc.). Si no la tienes o la olvidaste, recupérala en cualquier sucursal del Registro Civil o en <strong>claveunica.gob.cl</strong> antes de continuar. Sin ella el proceso no puede completarse.</span>
+      </div>
+      <a class="link-btn" href="https://segprivada.minsegpublica.gob.cl/" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
+        Ingresar a la plataforma SPD
+      </a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: CHECKLIST -->
+  <section class="checklist-section">
+    <div class="section-label">
+      <div class="num">3</div>
       <h2>Lista de documentos requeridos</h2>
     </div>
 
     <div class="intro-note">
-      <strong>¿Cómo usar esta lista?</strong> Toca el nombre de cada documento para ver las instrucciones. Marca el casillero una vez que lo tengas listo.
+      <strong>¿Cómo usar esta lista?</strong> Toca cada documento para ver las instrucciones. Marca el casillero cuando ya lo tengas listo.
     </div>
 
     <ul class="checklist">
 
-      <!-- 1 FOTOGRAFÍA -->
+      <!-- 1. FOTOGRAFÍA -->
       <li class="item" data-id="doc1">
         <div class="item-header">
-          <div class="checkbox" onclick="toggleCheck(this)">
-            <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
-              <path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
+          <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="item-title">Fotografía para la credencial</span>
-          <button class="expand-btn" onclick="toggleBody(this)" aria-label="Ver instrucciones">▸</button>
+          <button class="expand-btn" onclick="toggleBody(this)">▸</button>
         </div>
         <div class="item-body">
           <p style="margin-top:.6rem"><strong>Requisitos:</strong> camisa negra, cuello abrochado, sin corbata, fondo blanco.</p>
           <span class="dim-pill">Dimensiones requeridas: 331 × 413 px</span>
 
-          <!-- Paso 1 -->
           <div class="step-block">
             <div class="step-title"><span class="circle">1</span> Sácate la foto</div>
             <p class="step-body">Pide a otra persona que te tome la foto con buena iluminación. Camisa negra, cuello abrochado, sin corbata.</p>
           </div>
 
-          <!-- Paso 2 -->
           <div class="step-block">
             <div class="step-title"><span class="circle">2</span> Elimina el fondo y ponlo blanco — remove.bg</div>
-            <p class="step-body">Entra al sitio, sube tu foto y la herramienta elimina el fondo automáticamente. Antes de descargar selecciona <strong>Fondo → Color → Blanco</strong> y luego descarga la imagen.</p>
+            <p class="step-body">Entra al sitio, sube tu foto y la herramienta elimina el fondo automáticamente. Antes de descargar selecciona <strong>Fondo → Color → Blanco</strong> y luego descarga.</p>
             <div style="padding-left:1.75rem">
               <a class="link-btn" href="https://www.remove.bg/es" target="_blank" rel="noopener">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
@@ -469,11 +197,10 @@
             </div>
           </div>
 
-          <!-- Paso 3 -->
           <div class="step-block">
             <div class="step-title"><span class="circle">3</span> Ajusta el tamaño — iLoveIMG</div>
-            <p class="step-body" style="margin-bottom:.5rem">Entra al sitio y selecciona <strong>"Resize Image"</strong> (Redimensionar imagen). Sigue estos pasos en orden:</p>
-            <ul class="iloveimg-steps">
+            <p class="step-body" style="margin-bottom:.5rem">Entra al sitio y selecciona <strong>"Resize Image"</strong>. Sigue estos pasos:</p>
+            <ul class="step-list-box">
               <li><span class="n">①</span> Sube la foto del paso anterior</li>
               <li><span class="n">②</span> Cambia la opción a <span class="pill">By Pixel</span></li>
               <li><span class="n">③</span> <span class="pill-warn">⚠ Desactiva</span> la casilla <strong>"Maintain Aspect Ratio"</strong></li>
@@ -492,7 +219,7 @@
         </div>
       </li>
 
-      <!-- 2 CÉDULA -->
+      <!-- 2. CÉDULA -->
       <li class="item" data-id="doc2">
         <div class="item-header">
           <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -504,7 +231,7 @@
         </div>
       </li>
 
-      <!-- 3 RESIDENCIA -->
+      <!-- 3. RESIDENCIA -->
       <li class="item" data-id="doc3">
         <div class="item-header">
           <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -516,7 +243,7 @@
         </div>
       </li>
 
-      <!-- 4 SALUD FÍSICA -->
+      <!-- 4. SALUD FÍSICA -->
       <li class="item" data-id="doc4">
         <div class="item-header">
           <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -528,7 +255,7 @@
         </div>
       </li>
 
-      <!-- 5 SALUD PSÍQUICA -->
+      <!-- 5. SALUD PSÍQUICA -->
       <li class="item" data-id="doc5">
         <div class="item-header">
           <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -540,7 +267,7 @@
         </div>
       </li>
 
-      <!-- 6 ESTUDIOS -->
+      <!-- 6. ESTUDIOS -->
       <li class="item" data-id="doc6">
         <div class="item-header">
           <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -556,7 +283,7 @@
         </div>
       </li>
 
-      <!-- 7 SITUACIÓN MILITAR -->
+      <!-- 7. SITUACIÓN MILITAR -->
       <li class="item" data-id="doc7">
         <div class="item-header">
           <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -572,7 +299,7 @@
         </div>
       </li>
 
-      <!-- 8 ANTECEDENTES -->
+      <!-- 8. ANTECEDENTES ESPECIALES -->
       <li class="item" data-id="doc8">
         <div class="item-header">
           <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -580,18 +307,39 @@
           <button class="expand-btn" onclick="toggleBody(this)">▸</button>
         </div>
         <div class="item-body">
-          <div class="alert-box" style="margin-top:.6rem">
-            ⚠️ <span><strong>¡Atención!</strong> Es fácil confundirse: debes pedir el de <strong>"fines especiales"</strong>, NO el de "fines particulares".</span>
+          <div class="alert-box alert-warn" style="margin-top:.6rem">
+            ⚠️ <span><strong>¡Atención!</strong> Debes pedir el de <strong>"fines especiales"</strong>, NO el de "fines particulares". Es fácil confundirse.</span>
           </div>
-          <p style="margin-top:.6rem">Se solicita en el portal del Registro Civil.</p>
+          <p style="margin-top:.7rem">Se solicita en el portal del Registro Civil.</p>
           <a class="link-btn" href="https://www.registrocivil.cl/principal/servicios-en-linea" target="_blank" rel="noopener">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
             Ir al Registro Civil
           </a>
+
+          <p style="margin-top:1rem"><strong>¿El sistema te muestra error de archivo muy pesado al subirlo?</strong></p>
+          <p>La plataforma SPD presenta un error con este documento: lo rechaza indicando que es muy pesado, aunque el archivo pese bien menos de 2 MB. La solución es comprimirlo antes de subirlo:</p>
+
+          <div class="step-block">
+            <div class="step-title"><span class="circle">1</span> Comprime el PDF en iLovePDF</div>
+            <p class="step-body">Entra al sitio, selecciona <strong>"Comprimir PDF"</strong>, sube el certificado descargado del Registro Civil, comprímelo y descarga el resultado.</p>
+            <div style="padding-left:1.75rem">
+              <a class="link-btn" href="https://www.ilovepdf.com/es/comprimir_pdf" target="_blank" rel="noopener">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
+                Abrir iLovePDF → Comprimir
+              </a>
+            </div>
+          </div>
+          <div class="step-block">
+            <div class="step-title"><span class="circle">2</span> Sube el archivo comprimido</div>
+            <p class="step-body">Usa ese archivo comprimido para subirlo en la plataforma SPD. El sistema lo aceptará sin problemas.</p>
+          </div>
+          <div class="alert-box alert-success" style="margin-top:.5rem">
+            ✅ <span>Con el archivo comprimido, la plataforma mostrará la subida como <strong>exitosa</strong>.</span>
+          </div>
         </div>
       </li>
 
-      <!-- 9 DJ SIMPLE -->
+      <!-- 9. DECLARACIÓN JURADA SIMPLE -->
       <li class="item" data-id="doc9">
         <div class="item-header">
           <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -599,64 +347,21 @@
           <button class="expand-btn" onclick="toggleBody(this)">▸</button>
         </div>
         <div class="item-body">
-          <p style="margin-top:.6rem">Descarga el formato oficial desde el portal de Seguridad Privada del Ministerio del Interior.</p>
-          <a class="link-btn" href="https://segprivada.minsegpublica.gob.cl/descargables" target="_blank" rel="noopener">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
-            Descargar formato
-          </a>
+          <div class="alert-box alert-info" style="margin-top:.6rem">
+            ℹ️ <span>La SPD actualizó este documento. Ahora existe <strong>una sola declaración jurada</strong> que reemplaza a todas las anteriores.</span>
+          </div>
+          <p style="margin-top:.7rem">Descárgala directamente desde el módulo <strong>"Competencias"</strong> dentro de la plataforma SPD, tal como se explica en el video. Luego:</p>
+          <ul class="step-list-box" style="margin-top:.5rem">
+            <li><span class="n">①</span> Descarga el formulario desde el módulo Competencias en la plataforma</li>
+            <li><span class="n">②</span> Fírmalo con <strong>lápiz pasta azul</strong></li>
+            <li><span class="n">③</span> Escanéalo o sácale una foto clara y legible</li>
+            <li><span class="n">④</span> Súbelo en la plataforma SPD</li>
+          </ul>
         </div>
       </li>
 
-      <!-- 10 DJ ESTADIOS -->
+      <!-- 10. CERTIFICADO DE APROBACIÓN -->
       <li class="item" data-id="doc10">
-        <div class="item-header">
-          <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="item-title">Declaración jurada simple <em>(violencia en estadios)</em></span>
-          <button class="expand-btn" onclick="toggleBody(this)">▸</button>
-        </div>
-        <div class="item-body">
-          <p style="margin-top:.6rem">Descarga el formato oficial desde el portal de Seguridad Privada.</p>
-          <a class="link-btn" href="https://segprivada.minsegpublica.gob.cl/descargables" target="_blank" rel="noopener">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
-            Descargar formato
-          </a>
-        </div>
-      </li>
-
-      <!-- 11 CERT INSTITUCIONAL -->
-      <li class="item" data-id="doc11">
-        <div class="item-header">
-          <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="item-title">Certificado institucional o declaración jurada simple</span>
-          <button class="expand-btn" onclick="toggleBody(this)">▸</button>
-        </div>
-        <div class="item-body">
-          <p style="margin-top:.6rem">Descarga el formato oficial desde el portal de Seguridad Privada.</p>
-          <a class="link-btn" href="https://segprivada.minsegpublica.gob.cl/descargables" target="_blank" rel="noopener">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
-            Descargar formato
-          </a>
-        </div>
-      </li>
-
-      <!-- 12 NO SUPERVISIÓN -->
-      <li class="item" data-id="doc12">
-        <div class="item-header">
-          <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <span class="item-title">Certificado o DJ simple: no haber ejercido funciones de supervisión en seguridad privada</span>
-          <button class="expand-btn" onclick="toggleBody(this)">▸</button>
-        </div>
-        <div class="item-body">
-          <p style="margin-top:.6rem">Declara no haber ejercido funciones de supervisión, control o fiscalización en seguridad privada.</p>
-          <a class="link-btn" href="https://segprivada.minsegpublica.gob.cl/descargables" target="_blank" rel="noopener">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
-            Descargar formato
-          </a>
-        </div>
-      </li>
-
-      <!-- 13 CERT APROBACIÓN -->
-      <li class="item" data-id="doc13">
         <div class="item-header">
           <div class="checkbox" onclick="toggleCheck(this)"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <span class="item-title">Certificado de aprobación del Curso de Formación</span>
@@ -683,14 +388,11 @@
 
 <script>
   function toggleCheck(checkbox) {
-    const item = checkbox.closest('.item');
-    item.classList.toggle('done');
+    checkbox.closest(".item").classList.toggle("done");
   }
-
   function toggleBody(btn) {
-    const body = btn.closest('.item-header').nextElementSibling;
-    const open = body.classList.toggle('open');
-    btn.textContent = open ? '▾' : '▸';
+    const body = btn.closest(".item-header").nextElementSibling;
+    btn.textContent = body.classList.toggle("open") ? "▾" : "▸";
   }
 </script>
 
